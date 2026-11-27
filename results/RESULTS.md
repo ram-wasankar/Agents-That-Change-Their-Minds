@@ -22,7 +22,9 @@ There were eight affected designs per change. Both versioned desks cleared each 
 
 ## Where a saved check paid off
 
-![Correct warehouse verdicts at five and six calls: retrieval moves from 20 to 31, versioned beliefs from 26 to 36, and saved checks stay at 36.](transfer.svg)
+![Correct verdicts at five and six calls, split by whether the evidence was complete. At six calls retrieval got 31 verdicts right, but only four had complete evidence. Both versioned desks had 36 correct, fully evidenced verdicts.](transfer.svg)
+
+*Figure 1. Each panel uses the same 36 warehouse reviews. Bar length counts correct verdicts; the dark portion counts those supported by complete, current evidence.*
 
 A fresh three-control review normally takes six calls: read three sources and inspect three fields. At a cap of five, the desk can sometimes reach the right verdict early if a control already failed. That explains the 26 correct versioned verdicts with no fully finished reviews. Saved checks brought the work down to three manifest inspections per case. At a cap of six, both versioned desks completed all 36 reviews and agreed on every verdict. Retrieval also improved, to 31 correct verdicts, but had complete current evidence for only four.
 

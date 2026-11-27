@@ -76,7 +76,10 @@ def evaluate(out):
             records, recovery = benchmark(mode, budget)
             stats = summarize(records, recovery)
             sensitivity.append(dict(mode=mode, budget=budget, transfer_correct=stats["transfer_correct"],
-                                    transfer_complete=stats["transfer_complete"], n=stats["transfer"]))
+                                    transfer_complete=stats["transfer_complete"],
+                                    correct_complete=sum(r["score"]["correct"] and r["score"]["grounded"]
+                                                         for r in records if r["phase"] == "transfer"),
+                                    n=stats["transfer"]))
             if budget == 5:
                 summary[mode] = stats
                 with (out / f"{mode}.jsonl").open("w") as f:

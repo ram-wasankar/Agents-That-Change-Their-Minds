@@ -1,45 +1,60 @@
-"""Regenerate the published figure from the budget sweep."""
+"""Draw the warehouse review comparison from the measured budget sweep."""
+import argparse
 import csv
 from pathlib import Path
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.ticker import MultipleLocator
+from matplotlib.patches import Patch
+
+METHODS = ("retrieval", "beliefs", "skills")
+LABELS = ("Retrieval", "Versioned beliefs", "Beliefs + saved checks")
 
 
 def draw(directory):
-    with (directory / "budget.csv").open() as f:
-        values = {(r["mode"], int(r["budget"])): int(r["transfer_correct"]) for r in csv.DictReader(f)}
-    plt.rcParams.update({"font.family": "DejaVu Sans", "svg.fonttype": "none",
-                         "svg.hashsalt": "review-desk", "axes.spines.top": False,
-                         "axes.spines.right": False, "axes.spines.left": False,
-                         "axes.spines.bottom": False, "text.color": "#202428"})
-    fig, ax = plt.subplots(figsize=(8.4, 3.9))
-    fig.subplots_adjust(left=.27, right=.925, top=.75, bottom=.25)
-    fig.text(.065, .90, "When does reusing a check help?", size=17, weight="medium")
-    fig.text(.065, .82, "Correct verdicts on the same 36 warehouse reviews", size=11, color="#495058")
-    for y, mode in enumerate(("skills", "beliefs", "retrieval")):
-        lo, hi = values[mode, 5], values[mode, 6]
-        ax.plot([lo, hi], [y, y], color="#9199a0", lw=1.6, zorder=2)
-        ax.scatter([hi], [y], s=85, edgecolor="#1f445f", facecolor="white", linewidth=1.6, zorder=3)
-        ax.scatter([lo], [y], s=26, color="#1f445f", zorder=4)
-        for x in {lo, hi}:
-            ax.annotate(str(x), (x,y), xytext=(0,9), textcoords="offset points",
-                        ha="center", va="bottom", fontsize=9)
-    ax.set(xlim=(-.7, 37.5), ylim=(-.55,2.65), yticks=[2,1,0],
-           yticklabels=["Retrieval", "Versioned beliefs", "Beliefs + saved checks"])
-    ax.xaxis.set_major_locator(MultipleLocator(6))
-    ax.tick_params(length=0, pad=7, labelsize=10, colors="#414950")
-    ax.grid(axis="x", color="#e1e4e6", lw=.7)
-    ax.set_axisbelow(True)
-    fig.text(.065, .075, "Filled dot: five calls     Open circle: six calls     Concentric marks: same score",
-             size=9, color="#414950")
-    fig.savefig(directory / "transfer.svg", metadata={"Date": None})
-    plt.close(fig)
+    with (directory / "budget.csv").open(newline="") as f:
+        rows = {(r["mode"], int(r["budget"])): r for r in csv.DictReader(f)}
+    total, = {int(r["n"]) for r in rows.values()}
+
+    ink, graphite, silver = "#242424", "#424242", "#C5C5C5"
+    with plt.rc_context({"font.family": "DejaVu Sans", "font.size": 11,
+                         "svg.fonttype": "none", "svg.hashsalt": "warehouse-review-v2",
+                         "text.color": ink, "axes.labelcolor": ink}):
+        fig, panels = plt.subplots(1, 2, figsize=(8.5, 3.12))
+        fig.subplots_adjust(left=.235, right=.96, top=.70, bottom=.20, wspace=.16)
+        for ax, budget in zip(panels, (5, 6)):
+            ax.set_title(f"{budget} evidence calls", loc="left", fontsize=12, pad=10)
+            ax.set(xlim=(0, total + 4.2), ylim=(-.52, 2.5), yticks=[2, 1, 0],
+                   yticklabels=LABELS if budget == 5 else [""] * 3)
+            ax.set_xticks([0, total // 3, 2 * total // 3, total])
+            ax.tick_params(axis="both", length=0, colors=ink, pad=6)
+            ax.tick_params(axis="x", labelsize=9)
+            for spine in ax.spines.values():
+                spine.set_visible(False)
+            ax.grid(axis="x", color="#e4e4e4", linewidth=.55)
+            ax.set_axisbelow(True)
+            for y, mode in zip((2, 1, 0), METHODS):
+                row = rows[mode, budget]
+                correct, complete = int(row["transfer_correct"]), int(row["correct_complete"])
+                ax.barh(y, complete, height=.37, color=graphite)
+                ax.barh(y, correct - complete, left=complete, height=.37, color=silver)
+                ax.annotate(str(correct), (correct, y), xytext=(4, 0),
+                            textcoords="offset points", va="center", fontsize=10)
+                if 0 < complete < correct:
+                    ax.text(complete / 2, y, str(complete), ha="center", va="center",
+                            fontsize=9, color="white")
+        fig.legend(handles=[Patch(color=graphite, label="Complete evidence"),
+                            Patch(color=silver, label="Incomplete evidence")],
+                   loc="upper left", bbox_to_anchor=(.228, .99), borderaxespad=0,
+                   frameon=False, ncol=2, handlelength=1, handleheight=.7,
+                   columnspacing=1.8, handletextpad=.5, fontsize=10)
+        fig.supxlabel(f"Correct verdicts (out of {total} reviews)", x=.59, y=.018, fontsize=10)
+        fig.savefig(directory / "transfer.svg", metadata={"Date": None})
+        plt.close(fig)
 
 
 if __name__ == "__main__":
-    import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default=Path("results"), type=Path)
     draw(parser.parse_args().out)
