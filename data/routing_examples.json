@@ -1,0 +1,5 @@
+{
+  "retention":["How long can we store event logs?", "Check the retention period", "Maximum storage window for telemetry", "Audit log expiry", "Delete old production events", "Review how long records are kept"],
+  "restore":["Check the recovery time objective", "How quickly can we restore the backup?", "Recovery drill timeline", "Restore service after an outage", "Restoration deadline", "Verify backup recovery"],
+  "rotation":["Signing key rotation schedule", "How often do credentials rotate?", "Check key lifetime", "Replace active signing keys", "Credential rollover interval", "Review maximum key age"]
+}

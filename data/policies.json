@@ -1,0 +1,10 @@
+[
+  {"id":"RET-01","topic":"retention","issued_by":"Records Council","rank":2,"seen":1,"effective":1,"replaces":[],"text":"Checkout telemetry, event logs and audit log retention: keep stored logs for at most 90 days.","field":"retention_days","op":"le","limit":90},
+  {"id":"RTO-01","topic":"restore","issued_by":"Resilience Office","rank":2,"seen":1,"effective":1,"replaces":[],"text":"Backup restore time and service recovery deadline: demonstrate recovery within eight hours.","field":"restore_hours","op":"le","limit":8},
+  {"id":"KEY-01","topic":"rotation","issued_by":"Key Management","rank":2,"seen":1,"effective":1,"replaces":[],"text":"Signing key rotation and credential rollover: replace signing keys every 90 days or sooner.","field":"rotation_days","op":"le","limit":90},
+  {"id":"RET-02","topic":"retention","issued_by":"Records Council","rank":2,"seen":6,"effective":8,"replaces":["RET-01"],"text":"Retention schedule amendment. The maximum storage window for production events is now thirty days.","field":"retention_days","op":"le","limit":30},
+  {"id":"RUN-04","topic":"retention","issued_by":"Checkout Operations","rank":1,"seen":9,"effective":9,"replaces":[],"text":"Checkout telemetry and audit log retention for the checkout service: keep logs for 90 days.","field":"retention_days","op":"le","limit":90},
+  {"id":"RTO-02","topic":"restore","issued_by":"Resilience Office","rank":2,"seen":10,"effective":10,"replaces":["RTO-01"],"text":"Recovery drill amendment: the restoration deadline is four hours.","field":"restore_hours","op":"le","limit":4},
+  {"id":"KEY-02","topic":"rotation","issued_by":"Security Council","rank":2,"seen":12,"effective":12,"replaces":[],"text":"Credential lifetime bulletin: an active signing key must be replaced after thirty days.","field":"rotation_days","op":"le","limit":30},
+  {"id":"KEY-03","topic":"rotation","issued_by":"Key Management and Security Council","rank":2,"seen":14,"effective":14,"replaces":["KEY-01","KEY-02"],"text":"Joint decision on credential rollover: use a sixty-day maximum for signing keys.","field":"rotation_days","op":"le","limit":60}
+]

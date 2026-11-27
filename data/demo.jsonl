@@ -1,0 +1,3 @@
+{"day":1,"request":{"id":"checkout-logs","questions":["Check audit log retention for the checkout service."],"facts":{"retention_days":60}}}
+{"day":6}
+{"day":8}

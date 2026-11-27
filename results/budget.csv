@@ -1,0 +1,10 @@
+mode,budget,transfer_correct,transfer_complete,n
+retrieval,4,20,0,36
+retrieval,5,20,0,36
+retrieval,6,31,4,36
+beliefs,4,26,0,36
+beliefs,5,26,0,36
+beliefs,6,36,36,36
+skills,4,36,36,36
+skills,5,36,36,36
+skills,6,36,36,36

@@ -1,0 +1,122 @@
+{
+  "retrieval": {
+    "reopened": 32,
+    "stale": 18,
+    "changes": 4,
+    "recovered": 0,
+    "transfer": 36,
+    "transfer_correct": 20,
+    "transfer_complete": 0,
+    "transfer_calls": 180,
+    "recovery": [
+      {
+        "day": 8,
+        "queue": 8,
+        "initially_outdated": 8,
+        "slots": null,
+        "remaining": 4
+      },
+      {
+        "day": 10,
+        "queue": 8,
+        "initially_outdated": 8,
+        "slots": null,
+        "remaining": 4
+      },
+      {
+        "day": 12,
+        "queue": 8,
+        "initially_outdated": 8,
+        "slots": null,
+        "remaining": 8
+      },
+      {
+        "day": 14,
+        "queue": 8,
+        "initially_outdated": 8,
+        "slots": null,
+        "remaining": 4
+      }
+    ]
+  },
+  "beliefs": {
+    "reopened": 32,
+    "stale": 0,
+    "changes": 4,
+    "recovered": 4,
+    "transfer": 36,
+    "transfer_correct": 26,
+    "transfer_complete": 0,
+    "transfer_calls": 180,
+    "recovery": [
+      {
+        "day": 8,
+        "queue": 8,
+        "initially_outdated": 8,
+        "slots": 8,
+        "remaining": 0
+      },
+      {
+        "day": 10,
+        "queue": 8,
+        "initially_outdated": 8,
+        "slots": 8,
+        "remaining": 0
+      },
+      {
+        "day": 12,
+        "queue": 8,
+        "initially_outdated": 8,
+        "slots": 8,
+        "remaining": 0
+      },
+      {
+        "day": 14,
+        "queue": 8,
+        "initially_outdated": 8,
+        "slots": 8,
+        "remaining": 0
+      }
+    ]
+  },
+  "skills": {
+    "reopened": 32,
+    "stale": 0,
+    "changes": 4,
+    "recovered": 4,
+    "transfer": 36,
+    "transfer_correct": 36,
+    "transfer_complete": 36,
+    "transfer_calls": 108,
+    "recovery": [
+      {
+        "day": 8,
+        "queue": 8,
+        "initially_outdated": 8,
+        "slots": 8,
+        "remaining": 0
+      },
+      {
+        "day": 10,
+        "queue": 8,
+        "initially_outdated": 8,
+        "slots": 8,
+        "remaining": 0
+      },
+      {
+        "day": 12,
+        "queue": 8,
+        "initially_outdated": 8,
+        "slots": 8,
+        "remaining": 0
+      },
+      {
+        "day": 14,
+        "queue": 8,
+        "initially_outdated": 8,
+        "slots": 8,
+        "remaining": 0
+      }
+    ]
+  }
+}
